@@ -1,0 +1,33 @@
+service: psicoweb-rimac
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1
+  environment:
+  WEATHER_API_KEY: ${file(.env):WEATHER_API_KEY}
+
+
+functions:
+  fusionados:
+    handler: src/handlers/fusionados.handler
+    events:
+      - http:
+          path: fusionados
+          method: get
+
+  almacenar:
+    handler: src/handlers/almacenar.handler
+    events:
+      - http:
+          path: almacenar
+          method: post
+
+  historial:
+    handler: src/handlers/historial.handler
+    events:
+      - http:
+          path: historial
+          method: get

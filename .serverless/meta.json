@@ -1,0 +1,85 @@
+{
+  "D:\\Jose Luis\\Proyectos\\psicoweb-rimac\\serverless.yml": {
+    "versionFramework": "4.18.2",
+    "servicePath": "D:\\Jose Luis\\Proyectos\\psicoweb-rimac\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "psicoweb-rimac",
+      "frameworkVersion": "3",
+      "provider": {
+        "name": "aws",
+        "runtime": "nodejs20.x",
+        "region": "us-east-1",
+        "environment": {
+          "WEATHER_API_KEY": "<REDACTED>"
+        }
+      },
+      "functions": {
+        "fusionados": {
+          "handler": "src/handlers/fusionados.handler",
+          "events": [
+            {
+              "http": {
+                "path": "fusionados",
+                "method": "get"
+              }
+            }
+          ]
+        },
+        "almacenar": {
+          "handler": "src/handlers/almacenar.handler",
+          "events": [
+            {
+              "http": {
+                "path": "almacenar",
+                "method": "post"
+              }
+            }
+          ]
+        },
+        "historial": {
+          "handler": "src/handlers/historial.handler",
+          "events": [
+            {
+              "http": {
+                "path": "historial",
+                "method": "get"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "nodejs20.x",
+      "region": "us-east-1",
+      "environment": {
+        "WEATHER_API_KEY": "<REDACTED>"
+      }
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": true,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: psicoweb-rimac\r\n\r\nframeworkVersion: '3'\r\n\r\nprovider:\r\n  name: aws\r\n  runtime: nodejs20.x\r\n  region: us-east-1\r\n  environment:\r\n    WEATHER_API_KEY: ${env:WEATHER_API_KEY}\r\n\r\nfunctions:\r\n  fusionados:\r\n    handler: src/handlers/fusionados.handler\r\n    events:\r\n      - http:\r\n          path: fusionados\r\n          method: get\r\n\r\n  almacenar:\r\n    handler: src/handlers/almacenar.handler\r\n    events:\r\n      - http:\r\n          path: almacenar\r\n          method: post\r\n\r\n  historial:\r\n    handler: src/handlers/historial.handler\r\n    events:\r\n      - http:\r\n          path: historial\r\n          method: get\r\n",
+    "command": [
+      "login"
+    ],
+    "options": {},
+    "orgId": "e339d19f-fead-412b-aaad-4d2f9ad4bec9",
+    "orgName": "jlga29",
+    "userId": "KNt7K0SrktqsN2W5mx",
+    "userName": "jlga29",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null
+  }
+}
